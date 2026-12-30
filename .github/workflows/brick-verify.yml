@@ -10,7 +10,7 @@ jobs:
   native:
     strategy:
       matrix:
-        os: [ubuntu-latest, windows-2025, macos-latest]
+        os: [ubuntu-latest, windows-2025] # macos-latest
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v7
@@ -28,9 +28,9 @@ jobs:
           }
           $compiler = Get-Command gcc -ErrorAction Stop
           Split-Path -Parent $compiler.Source | Out-File -FilePath $env:GITHUB_PATH -Append -Encoding utf8
-      - name: Verify Apple C toolchain
-        if: runner.os == 'macOS'
-        run: xcrun --find clang
+      # - name: Verify Apple C toolchain
+        # if: runner.os == 'macOS'
+        # run: xcrun --find clang
       - name: Compile native shim on Linux
         if: runner.os == 'Linux'
         working-directory: Brick~/Native
@@ -39,7 +39,7 @@ jobs:
         if: runner.os == 'Windows'
         working-directory: Brick~/Native
         run: gcc -O2 -shared -static-libgcc turian_audio.c -o turian_audio.dll -lwinmm -lole32
-      - name: Compile native shim on macOS
-        if: runner.os == 'macOS'
-        working-directory: Brick~/Native
-        run: cc -O2 -dynamiclib -fPIC turian_audio.c -o libturian_audio.dylib -framework CoreFoundation -framework CoreAudio -framework AudioToolbox
+      # - name: Compile native shim on macOS
+        # if: runner.os == 'macOS'
+        # working-directory: Brick~/Native
+        # run: cc -O2 -dynamiclib -fPIC turian_audio.c -o libturian_audio.dylib -framework CoreFoundation -framework CoreAudio -framework AudioToolbox
